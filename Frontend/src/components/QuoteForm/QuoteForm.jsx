@@ -35,16 +35,13 @@ const QuoteForm = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch(
-        "https://arv-ent.onrender.com/api/v1/submit-form",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+      const response = await fetch("https://api/v1/submit-form", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
       const result = await response.json();
       if (response.ok) {
